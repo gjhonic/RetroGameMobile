@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../auth/data/auth_repository.dart';
 import '../data/takes_repository.dart';
 import '../domain/take.dart';
+import '../domain/take_author.dart';
 
 /// Самые популярные тэйки об игре + форма для публикации своего —
 /// см. `TakesApi`. Встраивается в `GameDetailScreen`.
@@ -19,9 +20,20 @@ class TakesSection extends ConsumerStatefulWidget {
 }
 
 class _TakesSectionState extends ConsumerState<TakesSection> {
+  static const _pageSize = 5;
+
   final _controller = TextEditingController();
   bool _isSubmitting = false;
   String? _errorMessage;
+
+  // Пагинация показа: сначала раскрываем уже загруженную (топ-20,
+  // отсортированную по популярности) первую страницу порциями по 5, а когда
+  // она закончится — догружаем следующие страницы бэкенда (сортировка там
+  // уже только по дате).
+  int _visibleCount = _pageSize;
+  final List<Take> _moreTakes = [];
+  int _nextPage = 2;
+  bool _isLoadingMore = false;
 
   @override
   void dispose() {
@@ -45,6 +57,11 @@ class _TakesSectionState extends ConsumerState<TakesSection> {
           .read(takesApiProvider)
           .createTake(gameId: widget.gameId, text: text);
       _controller.clear();
+      setState(() {
+        _visibleCount = _pageSize;
+        _moreTakes.clear();
+        _nextPage = 2;
+      });
       ref.invalidate(gameTakesProvider(widget.gameId));
     } on DioException catch (error) {
       setState(() => _errorMessage = _extractError(error));
@@ -62,6 +79,37 @@ class _TakesSectionState extends ConsumerState<TakesSection> {
       return textErrors.first as String;
     }
     return 'Не удалось опубликовать тэйк. Попробуйте ещё раз.';
+  }
+
+  Future<void> _loadMore(int firstPageCount, int totalPages) async {
+    if (_visibleCount < firstPageCount) {
+      setState(
+        () => _visibleCount = (_visibleCount + _pageSize).clamp(
+          0,
+          firstPageCount,
+        ),
+      );
+      return;
+    }
+
+    if (_isLoadingMore || _nextPage > totalPages) {
+      return;
+    }
+
+    setState(() => _isLoadingMore = true);
+    try {
+      final nextPage = await ref
+          .read(takesApiProvider)
+          .fetchTakes(gameId: widget.gameId, page: _nextPage);
+      setState(() {
+        _moreTakes.addAll(nextPage.items);
+        _nextPage++;
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _isLoadingMore = false);
+      }
+    }
   }
 
   @override
@@ -95,16 +143,45 @@ class _TakesSectionState extends ConsumerState<TakesSection> {
             ),
             error: (error, stackTrace) =>
                 const Text('Не удалось загрузить тэйки.'),
-            data: (items) {
-              if (items.isEmpty) {
+            data: (firstPage) {
+              if (firstPage.items.isEmpty) {
                 return const Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
                   child: Text('Пока нет тэйков — будь первым.'),
                 );
               }
+
+              final visibleFirstPage = firstPage.items.take(_visibleCount);
+              final hasMore =
+                  _visibleCount < firstPage.items.length ||
+                  _nextPage <= firstPage.totalPages;
+
               return Column(
                 children: [
-                  for (final take in items.take(5)) _TakeCard(take: take),
+                  for (final take in visibleFirstPage) _TakeCard(take: take),
+                  for (final take in _moreTakes) _TakeCard(take: take),
+                  if (hasMore)
+                    Align(
+                      alignment: Alignment.center,
+                      child: TextButton.icon(
+                        onPressed: _isLoadingMore
+                            ? null
+                            : () => _loadMore(
+                                firstPage.items.length,
+                                firstPage.totalPages,
+                              ),
+                        icon: _isLoadingMore
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.expand_more_rounded),
+                        label: const Text('Показать ещё'),
+                      ),
+                    ),
                 ],
               );
             },
@@ -172,7 +249,7 @@ class _TakeCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    take.author.nickname,
+                    take.author.displayName,
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),

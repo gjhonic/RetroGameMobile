@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TakeAuthor {
 
- int? get id; String get nickname;
+ int? get id; String? get nickname;
 /// Create a copy of TakeAuthor
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $TakeAuthorCopyWith<$Res>  {
   factory $TakeAuthorCopyWith(TakeAuthor value, $Res Function(TakeAuthor) _then) = _$TakeAuthorCopyWithImpl;
 @useResult
 $Res call({
- int? id, String nickname
+ int? id, String? nickname
 });
 
 
@@ -65,11 +65,11 @@ class _$TakeAuthorCopyWithImpl<$Res>
 
 /// Create a copy of TakeAuthor
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? nickname = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? nickname = freezed,}) {
   return _then(_self.copyWith(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int?,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
-as String,
+as int?,nickname: freezed == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -154,7 +154,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String nickname)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? nickname)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TakeAuthor() when $default != null:
 return $default(_that.id,_that.nickname);case _:
@@ -175,7 +175,7 @@ return $default(_that.id,_that.nickname);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String nickname)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? nickname)  $default,) {final _that = this;
 switch (_that) {
 case _TakeAuthor():
 return $default(_that.id,_that.nickname);case _:
@@ -195,7 +195,7 @@ return $default(_that.id,_that.nickname);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String nickname)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? nickname)?  $default,) {final _that = this;
 switch (_that) {
 case _TakeAuthor() when $default != null:
 return $default(_that.id,_that.nickname);case _:
@@ -210,11 +210,11 @@ return $default(_that.id,_that.nickname);case _:
 @JsonSerializable()
 
 class _TakeAuthor implements TakeAuthor {
-  const _TakeAuthor({this.id, required this.nickname});
+  const _TakeAuthor({this.id, this.nickname});
   factory _TakeAuthor.fromJson(Map<String, dynamic> json) => _$TakeAuthorFromJson(json);
 
 @override final  int? id;
-@override final  String nickname;
+@override final  String? nickname;
 
 /// Create a copy of TakeAuthor
 /// with the given fields replaced by the non-null parameter values.
@@ -249,7 +249,7 @@ abstract mixin class _$TakeAuthorCopyWith<$Res> implements $TakeAuthorCopyWith<$
   factory _$TakeAuthorCopyWith(_TakeAuthor value, $Res Function(_TakeAuthor) _then) = __$TakeAuthorCopyWithImpl;
 @override @useResult
 $Res call({
- int? id, String nickname
+ int? id, String? nickname
 });
 
 
@@ -266,11 +266,11 @@ class __$TakeAuthorCopyWithImpl<$Res>
 
 /// Create a copy of TakeAuthor
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? nickname = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? nickname = freezed,}) {
   return _then(_TakeAuthor(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int?,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
-as String,
+as int?,nickname: freezed == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

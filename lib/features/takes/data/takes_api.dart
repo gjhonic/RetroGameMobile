@@ -21,11 +21,6 @@ class TakesApi {
     return TakePage.fromJson(response.data!);
   }
 
-  /// Тэйки конкретной игры (первая страница) — используется карточкой игры.
-  Future<List<Take>> fetchTakesForGame(int gameId) async {
-    return (await fetchTakes(gameId: gameId)).items;
-  }
-
   /// POST /api/cabinet/takes.
   Future<Take> createTake({required int gameId, required String text}) async {
     final response = await _dio.post<Map<String, dynamic>>(

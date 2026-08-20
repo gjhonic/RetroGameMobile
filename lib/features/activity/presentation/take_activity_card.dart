@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../takes/domain/take.dart';
+import '../../takes/domain/take_author.dart';
 import 'activity_type_badge.dart';
 import 'relative_time.dart';
 
@@ -78,7 +79,7 @@ class TakeActivityCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      take.author.nickname,
+                      take.author.displayName,
                       style: textTheme.bodySmall?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
