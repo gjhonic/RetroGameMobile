@@ -34,52 +34,54 @@ class _GameCatalogScreenState extends ConsumerState<GameCatalogScreen> {
     final query = GameQuery(page: _page, name: searchName);
     final gamesPage = ref.watch(gamesPageProvider(query));
 
-    return gamesPage.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) => _ErrorView(
-        message: error.toString(),
-        onRetry: () => ref.invalidate(gamesPageProvider(query)),
-      ),
-      data: (page) {
-        if (page.items.isEmpty) {
-          return const Center(child: Text('Ничего не найдено'));
-        }
-        return Column(
-          children: [
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final isTablet =
-                      MediaQuery.sizeOf(context).shortestSide >= 600;
-                  var crossAxisCount = 1;
-                  if (isTablet) {
-                    crossAxisCount = constraints.maxWidth >= 1200 ? 3 : 2;
-                  }
+    return RefreshIndicator(
+      onRefresh: () => ref.refresh(gamesPageProvider(query).future),
+      child: gamesPage.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stackTrace) =>
+            _ScrollableMessage(message: error.toString()),
+        data: (page) {
+          if (page.items.isEmpty) {
+            return const _ScrollableMessage(message: 'Ничего не найдено');
+          }
+          return Column(
+            children: [
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final isTablet =
+                        MediaQuery.sizeOf(context).shortestSide >= 600;
+                    var crossAxisCount = 1;
+                    if (isTablet) {
+                      crossAxisCount = constraints.maxWidth >= 1200 ? 3 : 2;
+                    }
 
-                  return GridView.builder(
-                    padding: const EdgeInsets.all(12),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: crossAxisCount,
-                      childAspectRatio: 16 / 9,
-                      crossAxisSpacing: 12,
-                      mainAxisSpacing: 12,
-                    ),
-                    itemCount: page.items.length,
-                    itemBuilder: (context, index) =>
-                        _GamePosterCard(game: page.items[index]),
-                  );
-                },
+                    return GridView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.all(12),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: crossAxisCount,
+                        childAspectRatio: 16 / 9,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                      ),
+                      itemCount: page.items.length,
+                      itemBuilder: (context, index) =>
+                          _GamePosterCard(game: page.items[index]),
+                    );
+                  },
+                ),
               ),
-            ),
-            if (page.totalPages > 1)
-              _PaginationBar(
-                page: page.page,
-                totalPages: page.totalPages,
-                onPageChanged: _goToPage,
-              ),
-          ],
-        );
-      },
+              if (page.totalPages > 1)
+                _PaginationBar(
+                  page: page.page,
+                  totalPages: page.totalPages,
+                  onPageChanged: _goToPage,
+                ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -251,27 +253,30 @@ class _PaginationBar extends StatelessWidget {
   }
 }
 
-class _ErrorView extends StatelessWidget {
-  const _ErrorView({required this.message, required this.onRetry});
+/// Сообщение (ошибка/пусто) в прокручиваемом контейнере — чтобы
+/// `RefreshIndicator` ловил жест pull-to-refresh, даже когда контент не
+/// заполняет экран.
+class _ScrollableMessage extends StatelessWidget {
+  const _ScrollableMessage({required this.message});
 
   final String message;
-  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.error_outline, size: 48),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            FilledButton(onPressed: onRetry, child: const Text('Повторить')),
-          ],
-        ),
+    return LayoutBuilder(
+      builder: (context, constraints) => ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          SizedBox(
+            height: constraints.maxHeight,
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(message, textAlign: TextAlign.center),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
