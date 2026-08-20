@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PublicUser {
 
- int? get id; String get email; String get nickname; String? get avatarUrl; String get role; String get createdAt;
+ int? get id; String get email; String? get nickname; String? get avatarUrl; String get role; String get createdAt;
 /// Create a copy of PublicUser
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $PublicUserCopyWith<$Res>  {
   factory $PublicUserCopyWith(PublicUser value, $Res Function(PublicUser) _then) = _$PublicUserCopyWithImpl;
 @useResult
 $Res call({
- int? id, String email, String nickname, String? avatarUrl, String role, String createdAt
+ int? id, String email, String? nickname, String? avatarUrl, String role, String createdAt
 });
 
 
@@ -65,12 +65,12 @@ class _$PublicUserCopyWithImpl<$Res>
 
 /// Create a copy of PublicUser
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? email = null,Object? nickname = null,Object? avatarUrl = freezed,Object? role = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? email = null,Object? nickname = freezed,Object? avatarUrl = freezed,Object? role = null,Object? createdAt = null,}) {
   return _then(_self.copyWith(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
-as String,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
+as String,nickname: freezed == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
 as String?,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String,
@@ -158,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String email,  String nickname,  String? avatarUrl,  String role,  String createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String email,  String? nickname,  String? avatarUrl,  String role,  String createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PublicUser() when $default != null:
 return $default(_that.id,_that.email,_that.nickname,_that.avatarUrl,_that.role,_that.createdAt);case _:
@@ -179,7 +179,7 @@ return $default(_that.id,_that.email,_that.nickname,_that.avatarUrl,_that.role,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String email,  String nickname,  String? avatarUrl,  String role,  String createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String email,  String? nickname,  String? avatarUrl,  String role,  String createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _PublicUser():
 return $default(_that.id,_that.email,_that.nickname,_that.avatarUrl,_that.role,_that.createdAt);case _:
@@ -199,7 +199,7 @@ return $default(_that.id,_that.email,_that.nickname,_that.avatarUrl,_that.role,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String email,  String nickname,  String? avatarUrl,  String role,  String createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String email,  String? nickname,  String? avatarUrl,  String role,  String createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _PublicUser() when $default != null:
 return $default(_that.id,_that.email,_that.nickname,_that.avatarUrl,_that.role,_that.createdAt);case _:
@@ -214,12 +214,12 @@ return $default(_that.id,_that.email,_that.nickname,_that.avatarUrl,_that.role,_
 @JsonSerializable()
 
 class _PublicUser implements PublicUser {
-  const _PublicUser({this.id, required this.email, required this.nickname, this.avatarUrl, required this.role, required this.createdAt});
+  const _PublicUser({this.id, required this.email, this.nickname, this.avatarUrl, required this.role, required this.createdAt});
   factory _PublicUser.fromJson(Map<String, dynamic> json) => _$PublicUserFromJson(json);
 
 @override final  int? id;
 @override final  String email;
-@override final  String nickname;
+@override final  String? nickname;
 @override final  String? avatarUrl;
 @override final  String role;
 @override final  String createdAt;
@@ -257,7 +257,7 @@ abstract mixin class _$PublicUserCopyWith<$Res> implements $PublicUserCopyWith<$
   factory _$PublicUserCopyWith(_PublicUser value, $Res Function(_PublicUser) _then) = __$PublicUserCopyWithImpl;
 @override @useResult
 $Res call({
- int? id, String email, String nickname, String? avatarUrl, String role, String createdAt
+ int? id, String email, String? nickname, String? avatarUrl, String role, String createdAt
 });
 
 
@@ -274,12 +274,12 @@ class __$PublicUserCopyWithImpl<$Res>
 
 /// Create a copy of PublicUser
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? email = null,Object? nickname = null,Object? avatarUrl = freezed,Object? role = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? email = null,Object? nickname = freezed,Object? avatarUrl = freezed,Object? role = null,Object? createdAt = null,}) {
   return _then(_PublicUser(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
-as String,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
+as String,nickname: freezed == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
+as String?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
 as String?,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String,

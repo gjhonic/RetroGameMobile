@@ -14,6 +14,7 @@ final authApiProvider = Provider<AuthApi>((ref) {
 class AuthController extends Notifier<String?> {
   @override
   String? build() {
+    AuthInterceptor.onTokenExpired = () => state = null;
     _load();
     return null;
   }

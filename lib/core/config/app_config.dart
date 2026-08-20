@@ -22,7 +22,9 @@ class AppConfig {
   }
 
   /// coverImageUrl приходит с бэкенда относительным путём (например,
-  /// "/uploads/covers/x.jpg"), а screenshotUrls — уже абсолютные ссылки Steam CDN.
+  /// "/uploads/covers/x.jpg"), а screenshotUrls — уже абсолютные ссылки Steam
+  /// CDN. avatarUrl тоже относительный, но без ведущего слэша (например,
+  /// "uploads/avatars/2.jpg") — нормализуем перед склейкой.
   static String? resolveMediaUrl(String? url) {
     if (url == null || url.isEmpty) {
       return null;
@@ -30,6 +32,7 @@ class AppConfig {
     if (url.startsWith('http://') || url.startsWith('https://')) {
       return url;
     }
-    return '$apiBaseUrl$url';
+    final path = url.startsWith('/') ? url : '/$url';
+    return '$apiBaseUrl$path';
   }
 }

@@ -19,5 +19,11 @@ void main() {
 
       expect(AppConfig.resolveMediaUrl(path), '${AppConfig.apiBaseUrl}$path');
     });
+
+    test('adds a leading slash to a relative path missing one', () {
+      const path = 'uploads/avatars/2.jpg';
+
+      expect(AppConfig.resolveMediaUrl(path), '${AppConfig.apiBaseUrl}/$path');
+    });
   });
 }

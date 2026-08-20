@@ -6,6 +6,7 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/config/app_config.dart';
+import '../../auth/domain/public_user.dart';
 import '../data/profile_repository.dart';
 
 /// Настройки профиля: аватар и смена пароля — GET/PATCH/POST
@@ -80,7 +81,16 @@ class _ProfileSettingsScreenState extends ConsumerState<ProfileSettingsScreen> {
 
     setState(() => _isUploadingAvatar = true);
     try {
-      await ref.read(profileApiProvider).uploadAvatar(cropped.path);
+      final updated = await ref
+          .read(profileApiProvider)
+          .uploadAvatar(cropped.path);
+      // Имя файла аватара на бэкенде не меняется (id.jpg), поэтому URL тот
+      // же — без сброса кэша `cached_network_image` продолжит показывать
+      // старую картинку по этому URL.
+      final avatarUrl = AppConfig.resolveMediaUrl(updated.avatarUrl);
+      if (avatarUrl != null) {
+        await CachedNetworkImage.evictFromCache(avatarUrl);
+      }
       ref.invalidate(profileProvider);
     } on DioException catch (error) {
       if (mounted) {
@@ -175,7 +185,7 @@ class _ProfileSettingsScreenState extends ConsumerState<ProfileSettingsScreen> {
               child: Column(
                 children: [
                   Text(
-                    profile.value!.nickname,
+                    profile.value!.displayName,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   Text(
