@@ -44,10 +44,13 @@ Feature-first: код группируется по фиче в `lib/features/<�
 - `make run` — запуск на подключённом устройстве/эмуляторе
 - `make build-apk` — release-сборка Android APK
 - `make test` — все проверки (analyze + format + unit/widget-тесты)
+- `make ci` — локально прогнать те же шаги, что в CI-пайплайне
+  (`.github/workflows/ci.yml`): deps-install, generate + проверка, что
+  сгенерированные файлы закоммичены, test, build-apk
 - `make clean` — очистка сборочных артефактов Flutter
 
 Перед тем как считать задачу завершённой, прогоняй `make test` для
-затронутых директорий.
+затронутых директорий. Перед пушем — `make ci`, чтобы не ловить красный CI.
 
 ## Правила и стандарты
 
