@@ -8,6 +8,8 @@ import '../../features/games/presentation/game_detail_screen.dart';
 import '../../features/menu/presentation/menu_screen.dart';
 import '../../features/news/presentation/news_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
+import '../../features/our_games/presentation/our_game_detail_screen.dart';
+import '../../features/our_games/presentation/our_games_catalog_screen.dart';
 import '../../features/profile/presentation/profile_settings_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/shell/presentation/main_shell_screen.dart';
@@ -72,6 +74,17 @@ final appRouter = GoRouter(
       name: 'game-detail',
       builder: (context, state) =>
           GameDetailScreen(slug: state.pathParameters['slug']!),
+    ),
+    GoRoute(
+      path: '/our-games',
+      name: 'our-games',
+      builder: (context, state) => const OurGamesCatalogScreen(),
+    ),
+    GoRoute(
+      path: '/our-games/:slug',
+      name: 'our-game-detail',
+      builder: (context, state) =>
+          OurGameDetailScreen(slug: state.pathParameters['slug']!),
     ),
     GoRoute(
       path: '/login',
